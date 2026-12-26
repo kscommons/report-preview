@@ -60,13 +60,32 @@
   .sec-head p{margin:2px 0 0;font-size:12.8px;color:var(--muted);line-height:1.5}
 
   /* ---------- 유형 칩 ---------- */
-  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .chip{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
   .chip input{position:absolute;opacity:0;width:1px;height:1px}
-  .chip-in{display:flex;align-items:center;gap:7px;min-height:52px;padding:8px 10px;border-radius:13px;border:1.5px solid var(--line);background:#FBFAF4;font-size:14px;font-weight:800;color:var(--ink-soft);letter-spacing:-.02em;line-height:1.25;transition:background .12s,border-color .12s,color .12s}
+  .chip-in{display:flex;align-items:center;gap:7px;min-height:56px;padding:8px 10px;border-radius:13px;border:1.5px solid var(--line);background:#FBFAF4;font-size:13px;font-weight:800;color:var(--ink-soft);letter-spacing:-.02em;line-height:1.28;transition:background .12s,border-color .12s,color .12s;min-width:0}
   .chip-in svg{width:20px;height:20px;flex:none;color:var(--green)}
+  .chip-tx{display:block;min-width:0}
+  .chip-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+  .chip-tx small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;line-height:1.3;color:var(--muted);letter-spacing:-.01em}
   .chip input:checked + .chip-in{background:var(--green);border-color:var(--green);color:#F7F5EE;box-shadow:0 8px 18px -12px rgba(10,98,74,.8)}
   .chip input:checked + .chip-in svg{color:#F2C978}
+  .chip input:checked + .chip-in small{color:#CFE3DA}
+  .type-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+  .season-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.8px;font-weight:800;color:#1E5A8A;background:#EAF3FB;border:1px solid #C9DDF0;border-radius:999px;padding:3px 9px;line-height:1.4;letter-spacing:-.01em}
+  .type-note{margin:8px 0 0;font-size:11.8px;line-height:1.58;color:var(--muted)}
+  .type-note a{color:var(--green-700);font-weight:800;text-underline-offset:2px}
+  .winter-box{margin:0 0 12px;border-radius:12px;background:#F2F8FD;border:1px solid #CFE2F3;padding:10px 11px}
+  .winter-head{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:7px}
+  .winter-head b{font-size:12.5px;font-weight:800;color:#1E5A8A;letter-spacing:-.02em}
+  .winter-head span{font-size:11px;color:var(--muted)}
+  .winter-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .winter-chip{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border-radius:10px;border:1.5px solid #C9DDF0;background:#fff;color:#1E4E75;font-size:11.8px;font-weight:800;line-height:1.3;letter-spacing:-.02em;cursor:pointer;word-break:keep-all}
+  .winter-chip.is-on{background:#1E6AA8;border-color:#1E6AA8;color:#fff}
+  .winter-chip:active{transform:scale(.985)}
+  .winter-hint{margin:7px 0 0;font-size:11.3px;line-height:1.5;color:#1E4E75;font-weight:700}
+  .winter-desc-hint{margin:6px 0 0;font-size:12px;line-height:1.5;color:#1E5A8A;font-weight:700}
+  .winter-badge{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;font-size:11px;font-weight:800;color:#1E5A8A;background:#EAF3FB;border:1px solid #C9DDF0;border-radius:8px;padding:4px 8px;line-height:1.4;letter-spacing:-.01em}
   .chip input:focus-visible + .chip-in{outline:3px solid var(--gold);outline-offset:2px}
   .chip:active .chip-in{transform:scale(.985)}
 
@@ -87,7 +106,10 @@
   .field-err{margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--burgundy);line-height:1.5}
   .addr-row{display:flex;gap:8px}
   .addr-row .inp{flex:1 1 auto;min-width:0}
-  .btn-addr{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:52px;padding:0 13px;border-radius:13px;border:0;background:var(--green);color:#F7F5EE;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .addr-btns{display:flex;gap:8px;margin-top:8px}
+  .btn-addr{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:52px;padding:0 13px;border-radius:13px;border:0;background:var(--green);color:#F7F5EE;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .addr-btns .btn-addr{flex:1 1 0;justify-content:center}
+  .btn-addr.btn-geo{background:#fff;color:var(--green-700);border:1.5px solid #BFD8CF}
   .btn-addr svg{width:17px;height:17px}
   .btn-addr:disabled{opacity:.65}
   .btn-addr:active{transform:scale(.98)}
@@ -139,17 +161,26 @@
   .d-agency li{margin:4px 0;padding-left:12px;position:relative}
   .d-agency li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--burgundy)}
   .d-agency b{color:var(--ink)}
+  .d-role{display:inline-block;font-size:10px;font-weight:800;border-radius:4px;padding:0 4px;background:var(--cream-2);color:var(--ink-soft);vertical-align:1px;white-space:nowrap}
+  .d-role.primary{background:var(--green-tint);color:var(--green-700)}
   .d-byline{margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--cream);border:1px solid var(--line);font-size:12.3px;color:var(--ink-soft);line-height:1.55}
   .d-byline b{color:var(--green-700)}
   .d-note{margin:8px 0 0;font-size:11.5px;line-height:1.58;color:var(--muted)}
 
+  .epeople-guide{margin:0 0 10px;border-radius:11px;background:var(--green-tint);border:1px solid #CFE0D9;padding:9px 11px;font-size:12px;line-height:1.58;color:var(--green-900)}
+  .epeople-guide b{color:var(--green-700)}
   .agency-lead{margin:0 0 8px;font-size:13px;color:var(--ink-soft);line-height:1.55}
   .agency-list{display:flex;flex-direction:column;gap:8px}
   .agency{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;border:1.5px solid var(--line);background:#FBFAF4;text-decoration:none;color:inherit;min-height:58px}
   .agency:hover{border-color:var(--green);background:#F3F8F6}
+  .agency.is-primary{border-color:#BFD8CF;background:#F3F8F6}
   .agency .ag-no{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green-tint);color:var(--green-700);font-weight:900;font-size:12px;font-family:var(--serif)}
   .ag-body{flex:1 1 auto;min-width:0}
   .ag-body b{display:block;font-size:14.2px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .ag-name{display:inline}
+  .ag-role{display:inline-block;margin-left:4px;font-size:10px;font-weight:800;border-radius:5px;padding:1px 5px;vertical-align:1px;letter-spacing:-.01em;white-space:nowrap}
+  .ag-role.primary{background:var(--green);color:#F7F5EE}
+  .ag-role.secondary{background:var(--cream-2);color:var(--ink-soft);border:1px solid var(--line)}
   .ag-body small{display:block;font-size:11.8px;color:var(--muted);line-height:1.45;margin-top:1px}
   .ag-go{flex:none;font-size:12px;font-weight:800;color:var(--burgundy);white-space:nowrap}
   .agency-note{margin:8px 0 0;font-size:12px;line-height:1.58;color:#5C4716;background:#FBF1D6;border:1px solid #EBD9AF;border-radius:10px;padding:8px 10px}
@@ -210,6 +241,7 @@
   @media (max-width:360px){
     .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
     .chip-in{font-size:13px;padding:8px}
+    .chip-tx b{font-size:12.5px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -235,7 +267,7 @@
       <span class="badge-draft" id="draft-badge">사전 제작 시안 · 정식 등록 후 오픈 예정</span>
     </div>
     <h1>누구나 신고 기사 접수</h1>
-    <p class="lede">생활 속 불편을 사진과 한 줄로 보내 주세요. 기사 초안과 공식 신고처를 바로 정리해 드려요.</p>
+    <p class="lede">생활 속 불편을 사진과 한 줄로 보내 주세요. 국민신문고에 접수할 공식 창구와 기사 초안을 바로 정리해 드려요.</p>
     <ul class="flow" aria-label="접수 순서">
       <li>① 문제 유형</li><li>② 위치</li><li>③ 사진</li><li>④ 한 줄 설명</li><li>⑤ 접수번호</li><li>⑥ 연락처(선택)</li>
     </ul>
@@ -252,15 +284,28 @@
         <div class="sec-head"><span class="num" aria-hidden="true">1</span>
           <div><h2 id="h-type">어떤 문제인가요?</h2><p>가장 가까운 유형 하나를 골라 주세요.</p></div>
         </div>
-        <div class="chips" role="radiogroup" aria-label="문제 유형" id="type-chips">
-          <label class="chip"><input type="radio" name="type" value="도로파손"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21 9 3M20 21l-5-18"/><path d="M12 5l-1.6 4 2.6 3-2 4 2.6 4"/></svg>도로파손</span></label>
-          <label class="chip"><input type="radio" name="type" value="공중선·전선"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4M8 21h8"/><path d="M3 7c3 2.5 6 3.5 9 3.5S18 9.5 21 7"/><path d="M3 11c3 2.5 6 3.5 9 3.5s6-1 9-3.5"/></svg>공중선·전선</span></label>
-          <label class="chip"><input type="radio" name="type" value="불법주정차"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-5l2-4h12l2 4v5"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="18.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/><path d="M6 11h12"/></svg>불법주정차</span></label>
-          <label class="chip"><input type="radio" name="type" value="가로등"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V5a2 2 0 0 1 2-2h4"/><path d="M14 3h6l-1 4h-6z"/><path d="M6 21h6"/><path d="M17 10v1.5M13.8 11.6l1.1.9M20.2 11.6l-1.1.9"/></svg>가로등</span></label>
-          <label class="chip"><input type="radio" name="type" value="쓰레기"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5.5M14 11v5.5"/></svg>쓰레기</span></label>
-          <label class="chip"><input type="radio" name="type" value="보행안전"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.6" r="2"/><path d="M13 8l-2 5 2 3v4.5"/><path d="M11 13l-3 2.5M13 12l3 2 1 3"/><path d="M13 16l-3 4.5"/></svg>보행안전</span></label>
-          <label class="chip"><input type="radio" name="type" value="기타"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>기타</span></label>
+        <div class="winter-box" id="winter-box" role="group" aria-label="겨울철 집중신고 이벤트">
+          <div class="winter-head"><b>❄️ 겨울철 집중신고 ('26.12~'27.2) · 안전신문고 이벤트</b><span>누르면 알맞은 유형이 자동으로 선택돼요</span></div>
+          <div class="winter-chips" id="winter-chips">
+            <button type="button" class="winter-chip" data-type="보행안전·생활위험" data-hint="대설 — 도로 제설이 미흡해 보행이 위험해요. 제설이 필요한 도로·인도 구간을 적어 주세요.">대설 (도로 제설 미흡)</button>
+            <button type="button" class="winter-chip" data-type="보행안전·생활위험" data-hint="한파 — 인도가 얼어붙어 미끄럼 사고 위험이 커요. 결빙된 인도 위치를 적어 주세요.">한파 (인도 결빙)</button>
+            <button type="button" class="winter-chip" data-type="사업장 안전(건설·공사현장)" data-hint="사업장 안전 — 공사현장에서 안전수칙이 지켜지지 않아요. 현장에서 본 안전조치 미흡 사항을 적어 주세요.">사업장 안전 (안전수칙 미준수)</button>
+            <button type="button" class="winter-chip" data-type="보행안전·생활위험" data-hint="소방안전 — 비상구에 물건이 쌓여 대피로가 막혀 있어요. 비상구 위치와 적치된 물건을 적어 주세요.">소방안전 (비상구 물건 적치)</button>
+          </div>
+          <p class="winter-hint" id="winter-hint" hidden></p>
         </div>
+        <div class="chips" role="radiogroup" aria-label="문제 유형" id="type-chips">
+          <label class="chip"><input type="radio" name="type" value="도로·시설물 파손 및 고장"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21 9 3M20 21l-5-18"/><path d="M12 5l-1.6 4 2.6 3-2 4 2.6 4"/></svg><span class="chip-tx"><b>도로·시설물 파손 및 고장</b><small>도로·보도·맨홀</small></span></span></label>
+          <label class="chip"><input type="radio" name="type" value="사업장 안전(건설·공사현장)"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></svg><span class="chip-tx"><b>사업장 안전(건설·공사현장)</b><small>건설·공사현장</small></span></span></label>
+          <label class="chip"><input type="radio" name="type" value="공중선·전선"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4M8 21h8"/><path d="M3 7c3 2.5 6 3.5 9 3.5S18 9.5 21 7"/><path d="M3 11c3 2.5 6 3.5 9 3.5s6-1 9-3.5"/></svg><span class="chip-tx"><b>공중선·전선</b><small>한전 123 병기</small></span></span></label>
+          <label class="chip"><input type="radio" name="type" value="가로등·신호등"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V5a2 2 0 0 1 2-2h4"/><path d="M14 3h6l-1 4h-6z"/><path d="M6 21h6"/><path d="M17 10v1.5M13.8 11.6l1.1.9M20.2 11.6l-1.1.9"/></svg><span class="chip-tx"><b>가로등·신호등</b><small>점등 불량·신호 고장</small></span></span></label>
+          <label class="chip"><input type="radio" name="type" value="쓰레기·불법투기"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5.5M14 11v5.5"/></svg><span class="chip-tx"><b>쓰레기·불법투기</b><small>방치·무단투기</small></span></span></label>
+          <label class="chip"><input type="radio" name="type" value="보행안전·생활위험"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.6" r="2"/><path d="M13 8l-2 5 2 3v4.5"/><path d="M11 13l-3 2.5M13 12l3 2 1 3"/><path d="M13 16l-3 4.5"/></svg><span class="chip-tx"><b>보행안전·생활위험</b><small>보행로·단차·장애물</small></span></span></label>
+          <label class="chip"><input type="radio" name="type" value="불법광고물·노점"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="7" rx="1.5"/><path d="M12 10.5V21M8.5 21h7"/><path d="M8 7h8"/></svg><span class="chip-tx"><b>불법광고물·노점</b><small>현수막·전단·노점</small></span></span></label>
+          <label class="chip"><input type="radio" name="type" value="소음·환경·행정건의"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"/></svg><span class="chip-tx"><b>소음·환경·행정건의</b><small>소음·악취·수질·건의</small></span></span></label>
+        </div>
+        <div class="type-meta"><span class="season-chip" id="season-chip">❄ 겨울철 집중신고 기간('26.12월~'27.2월)</span></div>
+        <p class="type-note" id="type-note">※ 불법주정차는 안전신문고 앱(현장 직접 촬영 전용)에서만 신고할 수 있어 이 폼에서 제외했습니다. 안전신문고 앱은 <b>안전 · 불법주정차 · 자동차·교통위반 · 생활불편</b> 탭으로 나뉘고, 유형을 고르면 국민신문고(반자동 접수) 또는 안전신문고 앱 → 알맞은 탭을 함께 안내해 드려요. <a href="https://www.safetyreport.go.kr/" target="_blank" rel="noopener noreferrer">안전신문고 앱 안내 →</a></p>
         <p class="field-err" id="err-type" hidden>문제 유형을 골라 주세요.</p>
       </section>
 
@@ -273,15 +318,18 @@
           <label class="lbl" for="f-location">도로명 주소 <span class="req">필수</span></label>
           <div class="addr-row">
             <input class="inp" id="f-location" name="location" type="text" inputmode="text" placeholder="예: 부산 동구 초량로 10" autocomplete="off" spellcheck="false" maxlength="120">
+          </div>
+          <div class="addr-btns">
+            <button type="button" class="btn-addr btn-geo" id="btn-geo" aria-label="현재 위치로 주소 채우기">📍 현재 위치</button>
             <button type="button" class="btn-addr" id="btn-addr-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>주소 검색</button>
           </div>
-          <p class="hint" id="addr-hint" role="status" aria-live="polite">「주소 검색」을 누르면 도로명 주소를 찾아줘요. 직접 입력해도 돼요.</p>
+          <p class="hint" id="addr-hint" role="status" aria-live="polite">「주소 검색」을 누르면 도로명 주소를 찾아줘요. 「📍 현재 위치」로 지금 있는 곳을 바로 채울 수도 있어요.</p>
           <p class="field-err" id="err-location" hidden>위치(도로명 주소)를 적어 주세요.</p>
         </div>
         <div class="field">
           <label class="lbl" for="f-detail">상세 위치 메모 <span class="opt">선택</span></label>
           <input class="inp" id="f-detail" name="locationDetail" type="text" placeholder="예: 성민태권도 앞 전신주" maxlength="120" autocomplete="off">
-          <p class="hint">가게 이름·전신주 번호처럼 현장을 특정할 말. <b>동·호수, 문패 같은 상세 주민주소는 적지 마세요.</b></p>
+          <p class="hint">가게 이름·전신주 번호처럼 현장을 특정할 말. <b>동·호수, 문패 같은 상세 주민주소는 적지 마세요.</b> 📍 현재 위치를 쓰면 GPS 좌표와 카카오맵 링크가 함께 붙어요.</p>
         </div>
       </section>
 
@@ -307,6 +355,7 @@
         </div>
         <label class="lbl sr-only" for="f-desc">한 줄 상황 설명</label>
         <textarea class="inp" id="f-desc" name="description" rows="3" maxlength="300" placeholder="예: 전신주에서 통신선이 처져 골목 입구를 가로지르고 있어요. 12월 초부터 보행자가 피해 다녀요."></textarea>
+        <p class="winter-desc-hint" id="desc-winter-hint" hidden></p>
         <div class="counter"><span id="desc-count">0</span>/300</div>
         <p class="field-err" id="err-desc" hidden>어떤 상황인지 한 줄 설명을 적어 주세요.</p>
       </section>
@@ -317,7 +366,7 @@
           <div><h2 id="h-receipt">이미 신고했나요?</h2><p>이미 신고했다면 받은 접수번호를 적어 주세요. (선택)</p></div>
         </div>
         <label class="lbl" for="f-receipt">접수번호 <span class="opt">선택</span></label>
-        <input class="inp" id="f-receipt" name="receiptNo" type="text" maxlength="60" placeholder="예: 안전신문고 2A-2026-000000" autocomplete="off">
+        <input class="inp" id="f-receipt" name="receiptNo" type="text" maxlength="60" placeholder="예: 국민신문고 2AA-2026-000000" autocomplete="off">
         <p class="hint">적어 주시면 민원 추적 타임라인의 ‘신고 접수 → 처리 중’ 단계로 이어져요. 없으면 비워 두세요.</p>
       </section>
 
@@ -354,6 +403,7 @@
       <div class="draft-empty" id="draft-empty"><p>유형을 고르면 여기에 <b>기사 초안</b>이 바로 만들어져요. 위치·사진·상황 설명을 더 넣을수록 초안이 구체적으로 바뀝니다.</p></div>
       <article class="draft" id="draft" hidden>
         <div class="d-kicker"><span class="d-tag">시민 제안 초안</span><span id="d-date"></span><span>·</span><span id="d-kicker-type"></span></div>
+        <p class="winter-badge" id="draft-winter-badge" hidden>❄️ 안전신문고 겨울철 집중신고('26.12~'27.2) 이벤트 대상 유형</p>
         <h3 class="d-title" id="d-title"></h3>
         <p class="d-lede" id="d-lede"></p>
         <h4 id="d-observe-h">제보에서 확인되는 것</h4>
@@ -373,7 +423,9 @@
         <h2 id="agency-h">유형별 맞춤 공식 신고처</h2>
         <span class="live-tag">공식 창구 안내만 · 대리접수 안 함</span>
       </div>
-      <p class="agency-lead" id="agency-lead">유형을 고르면 알맞은 공식 신고처를 자동으로 맞춰 드려요.</p>
+      <p class="epeople-guide" id="epeople-guide"><b>기본 창구는 국민신문고(epeople.go.kr)</b>입니다. 불법주정차를 제외한 생활민원은 국민신문고로 접수해도 <b>민원처리법 제16조</b>에 따라 관할 기관으로 자동 이송됩니다. 이 폼에서 만든 신고 문구를 복사해 붙여넣는 반자동 접수 방식이고, <b>안전신문고 앱</b>·<b>한전 123</b>은 보조 창구로 함께 안내합니다.</p>
+      <p class="winter-badge" id="agency-winter-badge" hidden>❄️ 안전신문고 겨울철 집중신고('26.12~'27.2) 이벤트 대상 유형</p>
+      <p class="agency-lead" id="agency-lead">유형을 고르면 국민신문고(반자동 접수)와 안전신문고 앱의 알맞은 탭을 함께 안내해 드려요.</p>
       <div class="agency-list" id="agency-list"></div>
       <p class="agency-note" id="agency-note" hidden></p>
       <div class="text-box">
@@ -449,64 +501,113 @@ function esc(s) {
   });
 }
 function nl2br(s) { return esc(s).replace(/\n/g, '<br>'); }
+function linkify(s) {
+  return esc(s).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+}
 
 /* ---------- 문제 유형별 초안·신고처 데이터 ---------- */
 var AGENCIES = {
-  kepco: { name: '한국전력공사 고객센터 123', href: 'tel:123', tel: true, short: '전력선·전신주 이상 신고 (국번 없이 123)', desc: '전신주·전력선이 위험하게 처지거나 파손됐을 때 전화 신고', go: '전화 123' },
-  safety: { name: '안전신문고', href: 'https://www.safetyreport.go.kr/', short: '생활 속 안전 위험·불편 신고 → 관할 기관 이관', desc: '행정안전부 포털·앱. 도로·시설물 파손, 쓰레기, 공중선 정비 요청 등', go: '열기 →' },
-  epeople: { name: '국민신문고', href: 'https://www.epeople.go.kr/', short: '도로·시설 정비 등 행정기관 민원 신청', desc: '민원 신청 → 담당 기관 배정 → 처리 결과 회신', go: '열기 →' },
-  police24: { name: '경찰민원24', href: 'https://minwon24.police.go.kr/', short: '경찰 소관 교통 민원·교통법규 위반 제보 (구 경찰민원포털)', desc: '경찰 민원 통합 포털. 교통 제보·민원 신청', go: '열기 →' }
+  epeople: {
+    name: '국민신문고', href: 'https://www.epeople.go.kr/', role: 'primary', roleLabel: '기본 창구 · 반자동 접수', go: '열기 →',
+    short: '복사한 신고 문구를 epeople.go.kr에 붙여넣어 접수 → 민원처리법 제16조에 따라 관할 기관 자동 이송',
+    desc: '이 폼에서 복사한 신고 문구를 epeople.go.kr에 붙여넣어 접수하면 민원처리법 제16조에 따라 관할 기관으로 자동 이송됩니다.'
+  },
+  safety: {
+    name: '안전신문고 앱', href: 'https://www.safetyreport.go.kr/', role: 'secondary', roleLabel: '보조 창구', go: '열기 →',
+    short: '안전신문고 앱에서도 같은 내용을 신고할 수 있어요.',
+    desc: '안전신문고 앱에서 신고할 수 있어요.'
+  },
+  kepco: {
+    name: '한국전력공사 고객센터 123', href: 'tel:123', tel: true, role: 'secondary', roleLabel: '보조 창구', go: '전화 123',
+    short: '전력선·전신주 이상 급한 전화 신고 (국번 없이 123)',
+    desc: '전신주·전력선이 위험하게 처지거나 파손됐을 때 전화로 바로 신고하세요. (국번 없이 123)'
+  }
 };
 
+/* 안전신문고 앱 상단 탭: 안전 / 불법주정차 / 자동차·교통위반 / 생활불편
+   유형마다 알맞은 탭과 메뉴를 신고처 카드·기사 초안에 함께 띄웁니다. */
+function agencyView(key, t) {
+  var a = AGENCIES[key];
+  if (!a) return null;
+  if (key === 'safety') {
+    var tab = (t && t.safetyTab) || '안전';
+    return {
+      key: key, name: a.name + ' → ' + tab + ' 탭', href: a.href, tel: false, role: a.role, roleLabel: a.roleLabel, go: a.go,
+      short: '안전신문고 앱 → ' + tab + ' 탭에서 신고 가능',
+      desc: (t && t.safetyMenu)
+        ? '앱의 ' + tab + ' 탭에서 ‘' + t.safetyMenu + '’ 메뉴로 신고하세요.'
+        : '앱의 ' + tab + ' 탭에서 같은 내용을 신고할 수 있어요.'
+    };
+  }
+  return { key: key, name: a.name, href: a.href, tel: !!a.tel, role: a.role, roleLabel: a.roleLabel, go: a.go, short: a.short, desc: a.desc };
+}
+
 var TYPES = {
-  '도로파손': {
-    headline: '도로 갈라짐·포트홀… 보행·차량 통행 불편',
-    lede: '에서 도로가 갈라지거나 꺼져 통행이 불편하다는 시민 제보가 접수됐다.',
-    need: '갈라진 도로와 포트홀은 보행자의 발목 부상·넘어짐과 자전거·오토바이의 전도 위험을 키운다. 비가 온 뒤나 결빙기에 파손이 빠르게 번질 수 있어 이른 보수와 임시 안전 조치가 필요하다.',
-    agencies: ['safety', 'epeople'],
-    note: '접수되면 관할 지자체(구·군) 도로 관리 부서로 이관됩니다. 통행 위험이 크면 구청 대표번호로도 알려 주세요.'
+  '도로·시설물 파손 및 고장': {
+    headline: '도로 갈라짐·시설물 고장… 보행·차량 통행 불편',
+    lede: '에서 도로·보도·맨홀이 파손되거나 시설물이 고장 나 통행이 불편하다는 시민 제보가 접수됐다.',
+    need: '갈라진 도로와 포트홀, 파손된 시설물은 보행자의 발목 부상·넘어짐과 자전거·오토바이의 전도 위험을 키운다. 비가 온 뒤나 결빙기에 파손이 빠르게 번질 수 있어 이른 보수와 임시 안전 조치가 필요하다.',
+    agencies: ['epeople', 'safety'],
+    safetyTab: '안전', safetyMenu: '도로, 시설물 파손 및 고장',
+    note: '국민신문고로 접수하면 관할 지자체(구·군) 도로·시설물 관리 부서로 자동 이송됩니다. 통행 위험이 크면 구청 대표번호로도 알려 주세요.'
+  },
+  '사업장 안전(건설·공사현장)': {
+    headline: '공사현장 안전 조치 미흡… 추락·낙하 위험 점검 필요',
+    lede: '의 건설·공사현장에 안전 펜스·덮개가 없거나 자재가 방치돼 보행자 위험이 크다는 시민 제보가 접수됐다.',
+    need: '공사현장 주변의 열린 구덩이·부실한 가림막·방치된 자재는 보행자의 추락·낙하 사고로 이어진다. 신호수·안전 펜스·야간 경고등이 제대로 갖춰졌는지, 작업 허가와 안전 교육이 이뤄졌는지 점검이 필요하다.',
+    agencies: ['epeople', 'safety'],
+    safetyTab: '안전', safetyMenu: '사업장 안전(건설·공사현장 등)',
+    winterEvent: true,
+    note: '국민신문고로 접수하면 관할 지자체와 고용노동부 등 소관 기관으로 자동 이송됩니다.'
   },
   '공중선·전선': {
     headline: '뒤엉킨 공중선·처진 전선… 보행 안전·정비 점검 필요',
     lede: ' 상공의 전신주와 공중선이 뒤엉켜 있다는 시민 제보가 접수됐다.',
     need: '처진 공중선과 얽힌 케이블은 강풍·태풍 때 단선·낙하 우려가 있다. 선로가 낮게 처져 통행로를 가로지르면 보행자 머리 위로 떨어질 위험도 배제하기 어렵다. 각 선로가 전력선인지 통신선인지, 노후 정도는 어떠한지는 한국전력공사·통신사·지자체의 현장 점검으로 확인해야 한다.',
-    agencies: ['kepco', 'safety'],
-    note: '전력선·전신주 이상은 한전 123, 통신선·공중선 정비는 안전신문고(또는 해당 통신사 고객센터)로 신고합니다.'
+    agencies: ['epeople', 'kepco', 'safety'],
+    safetyTab: '안전',
+    note: '전력선·전신주 이상은 한전 123(보조 창구)으로 바로 연락하고 국민신문고로도 접수해 주세요. 국민신문고 민원은 관할 기관으로 자동 이송됩니다.'
   },
-  '불법주정차': {
-    headline: '불법주정차 차량에 보행 불편… 단속·통행 점검 필요',
-    lede: ' 일대에 불법주정차 차량이 늘어서 보행자가 불편을 겪고 있다는 시민 제보가 접수됐다.',
-    need: '좁은 골목과 보행로에 세워진 차량은 보행자 시야를 가리고 어린이·노약자·유모차 통행을 막는다. 소방차·구급차 진입을 늦출 수 있어 단속과 주차 공간 점검이 함께 필요하다.',
-    agencies: ['safety', 'police24'],
-    note: '불법주정차 단속 신고는 지자체 사무입니다. 안전신문고 앱에서 현장 촬영으로 신고하거나 관할 구청 주정차 단속 부서로 문의하세요. (갤러리 사진은 첨부할 수 없어요.)'
+  '가로등·신호등': {
+    headline: '가로등 꺼짐·신호등 고장… 야간 보행·통행 안전 우려',
+    lede: '의 가로등이 켜지지 않거나 신호등이 제대로 작동하지 않아 보행이 불편하다는 시민 제보가 접수됐다.',
+    need: '야간에 꺼진 가로등은 범죄·사고 위험을 높이고, 고장 난 신호등은 교차로 충돌·횡단 사고로 이어진다. 등기구 고장인지 배선·점등 시간 문제인지, 신호 주기 이상인지 지자체·경찰의 점검이 필요하다.',
+    agencies: ['epeople', 'safety'],
+    safetyTab: '안전',
+    note: '국민신문고로 접수하면 관할 지자체(구·군) 가로등·교통 시설 부서로 자동 이송됩니다. 야간에 위험이 크면 112 또는 구청 대표번호로도 알려 주세요.'
   },
-  '가로등': {
-    headline: '가로등 꺼짐… 야간 보행 안전 우려',
-    lede: '의 가로등이 켜지지 않아 야간 보행이 어둡다는 시민 제보가 접수됐다.',
-    need: '야간에 꺼진 가로등은 범죄·사고 위험을 높이고 보행자를 어둠에 노출한다. 등기구 고장인지 배선·점등 시간 문제인지 지자체의 점검이 필요하다.',
-    agencies: ['safety', 'epeople'],
-    note: '접수되면 관할 지자체(구·군) 가로등·전기 시설 부서로 이관됩니다. 야간에 위험이 크면 112 또는 구청 대표번호로도 알려 주세요.'
+  '쓰레기·불법투기': {
+    headline: '길가 쓰레기 방치·불법투기… 수거·단속 필요',
+    lede: ' 길가에 쓰레기가 오래 방치되거나 무단투기가 잇따르고 있다는 시민 제보가 접수됐다.',
+    need: '길가에 오래 방치된 쓰레기와 무단투기는 악취와 해충, 경관 훼손을 부르고 보행을 방해한다. 수거·정비와 단속, 투기 감시가 필요하다.',
+    agencies: ['epeople', 'safety'],
+    safetyTab: '생활불편',
+    note: '국민신문고로 접수하면 관할 지자체(구·군) 청소·환경 부서로 자동 이송됩니다. 투기 현장 사진이 있으면 단속에 도움이 됩니다.'
   },
-  '쓰레기': {
-    headline: '길가 쓰레기 방치… 수거·정비 필요',
-    lede: ' 길가에 쓰레기가 오래 방치돼 있다는 시민 제보가 접수됐다.',
-    need: '길가에 오래 방치된 쓰레기는 악취와 해충, 경관 훼손을 부르고 보행을 방해한다. 무단투기 단속과 수거·정비가 필요하다.',
-    agencies: ['safety', 'epeople'],
-    note: '접수되면 관할 지자체(구·군) 청소·환경 부서로 이관됩니다.'
+  '보행안전·생활위험': {
+    headline: '보행로 파손·단차·장애물… 보행 안전 점검 필요',
+    lede: ' 보행로가 파손되거나 단차·장애물이 생겨 걷기 위험하다는 시민 제보가 접수됐다.',
+    need: '파손된 보행로·단차·방치된 장애물은 넘어짐 사고로 이어진다. 어린이·임산부·노약자·유모차가 다니는 길이라면 더 각별한 점검이 필요하다.',
+    agencies: ['epeople', 'safety'],
+    safetyTab: '생활불편',
+    winterEvent: true,
+    note: '국민신문고로 접수하면 관할 지자체(구·군) 보행·도로 시설 부서로 자동 이송됩니다.'
   },
-  '보행안전': {
-    headline: '보행로 파손·단차… 보행 안전 점검 필요',
-    lede: ' 보행로가 파손되거나 단차가 생겨 걷기 위험하다는 시민 제보가 접수됐다.',
-    need: '파손된 보행로·단차·불법 시설물은 넘어짐 사고로 이어진다. 어린이·임산부·노약자·유모차가 다니는 길이라면 더 각별한 점검이 필요하다.',
-    agencies: ['safety', 'epeople'],
-    note: '접수되면 관할 지자체(구·군) 보행·도로 시설 부서로 이관됩니다.'
+  '불법광고물·노점': {
+    headline: '불법 현수막·전단·노점… 정비·단속 필요',
+    lede: ' 거리 곳곳에 불법 현수막·전단이 붙어 있거나 노점이 자리 잡고 있다는 시민 제보가 접수됐다.',
+    need: '무분별한 현수막·전단과 도로 점용 노점은 보행을 방해하고 도시 경관을 해친다. 합법 게시 여부와 도로 점용 허가 여부를 확인하고 정비·단속이 필요하다.',
+    agencies: ['epeople', 'safety'],
+    safetyTab: '생활불편',
+    note: '국민신문고로 접수하면 관할 지자체(구·군) 광고물·도로 점용 부서로 자동 이송됩니다.'
   },
-  '기타': {
-    headline: '생활 불편 제보… 현장 점검 필요',
-    lede: '에서 생활 불편이 있다는 시민 제보가 접수됐다.',
-    need: '생활 속 불편과 위험 요인은 전문 기관의 확인이 있어야 정확히 판단할 수 있다. 현장 상황을 점검해 정비·안내 방안을 정할 필요가 있다.',
-    agencies: ['safety', 'epeople'],
-    note: '유형에 따라 담당 기관이 달라요. 두 곳 모두 한 번씩 접수해 보면 알맞은 부서로 배정됩니다.'
+  '소음·환경·행정건의': {
+    headline: '소음·악취·수질 오염·행정 건의… 점검·검토 필요',
+    lede: ' 일대에서 소음·악취·수질 오염이 있거나 행정 개선 건의가 있다는 시민 제보가 접수됐다.',
+    need: '반복되는 소음·악취와 하천·우수관 오염은 주민 건강과 생활 환경을 해친다. 소음·악취는 측정으로 정도를 확인해야 하고, 수질 오염은 원인 배출원과 하수관 연결 여부를 점검해야 하며, 행정 건의는 소관 부서의 검토가 필요하다.',
+    agencies: ['epeople', 'safety'],
+    safetyTab: '생활불편',
+    note: '국민신문고로 접수하면 관할 지자체(구·군) 환경 부서 등 소관 기관으로 자동 이송됩니다. 행정 건의는 국민신문고 ‘국민제안’으로도 접수할 수 있어요.'
   }
 };
 
@@ -525,6 +626,8 @@ var reportTextEl = $('report-text'), btnCopy = $('btn-copy'), copyStatus = $('co
 var btnSubmit = $('btn-submit'), submitStatus = $('submit-status'), submitNote = $('submit-note');
 var receiptEl = $('receipt'), receiptTitle = $('receipt-title'), receiptSub = $('receipt-sub'), receiptList = $('receipt-list');
 var descCount = $('desc-count');
+var draftWinterBadge = $('draft-winter-badge'), agencyWinterBadge = $('agency-winter-badge');
+var winterHint = $('winter-hint'), descWinterHint = $('desc-winter-hint');
 
 var photos = [];           /* [{ id, blob, url, bytes, width, height, orient, srcWidth, srcHeight, name }] */
 var photoSeq = 0;
@@ -588,11 +691,12 @@ function renderDraft(c) {
 
   var place = placeLabel(c);
   dKickerType.textContent = c.type;
+  draftWinterBadge.hidden = !t.winterEvent;
   dTitle.textContent = place + ' ' + t.headline;
   dLede.textContent = place + t.lede + quoteSentence(c.desc) + photoSentence(c.photoCount);
 
   var items = [];
-  items.push('<b>위치</b> — ' + nl2br(c.location || '(도로명 주소 미입력)') + (c.detail ? ' · ' + nl2br(c.detail) : ''));
+  items.push('<b>위치</b> — ' + nl2br(c.location || '(도로명 주소 미입력)') + (c.detail ? ' · ' + linkify(c.detail).replace(/\n/g, '<br>') : ''));
   items.push('<b>제보자 설명</b> — ' + (c.desc ? '“' + nl2br(c.desc) + '”' : '(상황 설명을 적으면 여기에 들어가요)'));
   items.push('<b>사진</b> — ' + (c.photoCount
     ? '제보 사진 ' + c.photoCount + '장 접수 (게재 전 얼굴·번호판·전화번호 모자이크 처리)'
@@ -602,8 +706,8 @@ function renderDraft(c) {
   dObserveH.textContent = c.photoCount ? '제보 사진·문장에서 확인되는 것' : '제보 문장에서 확인되는 것';
   dNeed.textContent = t.need;
   dAgencyMini.innerHTML = t.agencies.map(function (k) {
-    var a = AGENCIES[k];
-    return '<li><b>' + esc(a.name) + '</b> — ' + esc(a.short) + '</li>';
+    var a = agencyView(k, t);
+    return '<li><b>' + esc(a.name) + '</b> <span class="d-role ' + esc(a.role) + '">' + esc(a.roleLabel) + '</span> — ' + esc(a.short) + '</li>';
   }).join('');
 }
 
@@ -612,17 +716,19 @@ function renderAgencies(c) {
   var t = TYPES[c.type];
   if (!t) {
     agencyList.innerHTML = '';
-    agencyLead.textContent = '유형을 고르면 알맞은 공식 신고처를 자동으로 맞춰 드려요.';
+    agencyLead.textContent = '유형을 고르면 국민신문고(반자동 접수)와 안전신문고 앱의 알맞은 탭을 함께 안내해 드려요.';
     agencyNote.hidden = true;
+    agencyWinterBadge.hidden = true;
     return;
   }
-  agencyLead.textContent = '「' + c.type + '」 유형에 맞는 공식 신고처예요. 신고 문구를 복사해 그대로 붙여넣으면 돼요.';
+  agencyWinterBadge.hidden = !t.winterEvent;
+  agencyLead.textContent = '「' + c.type + '」 유형에 맞는 공식 신고처예요. 국민신문고(반자동 접수) 또는 안전신문고 앱 → ' + t.safetyTab + ' 탭에서 신고할 수 있어요.';
   agencyList.innerHTML = t.agencies.map(function (k, i) {
-    var a = AGENCIES[k];
+    var a = agencyView(k, t);
     var ext = a.tel ? '' : ' target="_blank" rel="noopener noreferrer"';
-    return '<a class="agency" href="' + esc(a.href) + '"' + ext + ' data-agency="' + esc(k) + '">' +
+    return '<a class="agency' + (a.role === 'primary' ? ' is-primary' : '') + '" href="' + esc(a.href) + '"' + ext + ' data-agency="' + esc(k) + '">' +
       '<span class="ag-no" aria-hidden="true">' + (i + 1) + '</span>' +
-      '<span class="ag-body"><b>' + esc(a.name) + '</b><small>' + esc(a.desc) + '</small></span>' +
+      '<span class="ag-body"><b><span class="ag-name">' + esc(a.name) + '</span><span class="ag-role ' + esc(a.role) + '">' + esc(a.roleLabel) + '</span></b><small>' + esc(a.desc) + '</small></span>' +
       '<span class="ag-go">' + esc(a.go) + '</span></a>';
   }).join('');
   agencyNote.textContent = '※ ' + t.note;
@@ -633,7 +739,7 @@ function renderAgencies(c) {
 function buildReportText(c) {
   if (!c.type && !c.location && !c.detail && !c.desc) return '';
   var lines = [];
-  lines.push('안녕하세요. 아래 생활 불편을 신고합니다.');
+  lines.push('안녕하세요. 아래 생활민원을 신고합니다.');
   lines.push('');
   lines.push('· 유형: ' + (c.type || '(미선택)'));
   lines.push('· 위치: ' + ((c.location || '(주소 미입력)') + (c.detail ? ' / ' + c.detail : '')));
@@ -658,6 +764,36 @@ function refresh() {
   renderReportText(c);
   if (sent) resetSubmitState();   /* 내용을 바꾸면 제출 잠금 해제 */
 }
+
+/* ---------- 겨울철 집중신고 이벤트 칩 → 유형 자동 선택 + 설명 힌트 ---------- */
+var DESC_PLACEHOLDER_DEFAULT = fDesc.getAttribute('placeholder') || '';
+var winterChips = Array.prototype.slice.call(document.querySelectorAll('.winter-chip'));
+function clearWinterHint() {
+  winterChips.forEach(function (b) { b.classList.remove('is-on'); });
+  winterHint.hidden = true; winterHint.textContent = '';
+  descWinterHint.hidden = true; descWinterHint.textContent = '';
+  fDesc.setAttribute('placeholder', DESC_PLACEHOLDER_DEFAULT);
+}
+function pickWinterChip(btn) {
+  var type = btn.getAttribute('data-type') || '';
+  var hint = btn.getAttribute('data-hint') || '';
+  var radios = document.querySelectorAll('input[name="type"]');
+  for (var i = 0; i < radios.length; i++) { if (radios[i].value === type) radios[i].checked = true; }
+  winterChips.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+  winterHint.textContent = '❄ ' + hint;
+  winterHint.hidden = false;
+  descWinterHint.textContent = '❄ ' + hint;
+  descWinterHint.hidden = false;
+  fDesc.setAttribute('placeholder', hint);
+  errType.hidden = true;
+  refresh();
+}
+winterChips.forEach(function (b) {
+  b.addEventListener('click', function () { pickWinterChip(b); });
+});
+Array.prototype.forEach.call(document.querySelectorAll('input[name="type"]'), function (r) {
+  r.addEventListener('change', function () { clearWinterHint(); });
+});
 
 /* ---------- 사진: EXIF 방향 확인 + canvas 정방향 리사이즈 ---------- */
 /* 브라우저가 <img> 디코딩 때 EXIF 방향을 이미 적용하는지 알아내는 2×1 초소형 JPEG(방향 6).
@@ -1104,7 +1240,7 @@ var ADDR_SEARCH_SRCS = [
   'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js',
   'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
 ];
-var ADDR_HINT_DEFAULT = '「주소 검색」을 누르면 도로명 주소를 찾아줘요. 직접 입력해도 돼요.';
+var ADDR_HINT_DEFAULT = '「주소 검색」을 누르면 도로명 주소를 찾아줘요. 「📍 현재 위치」로 지금 있는 곳을 바로 채울 수도 있어요.';
 var btnAddrSearch = $('btn-addr-search'), addrHint = $('addr-hint'), addrModal = $('addr-modal'),
     addrLayer = $('addr-layer'), addrStatus = $('addr-status'), addrBackdrop = $('addr-backdrop'), addrClose = $('addr-close');
 var addrScriptPromise = null, addrOpening = false;
@@ -1214,6 +1350,82 @@ addrClose.addEventListener('click', function () { closeAddrModal(true); });
 addrBackdrop.addEventListener('click', function () { closeAddrModal(true); });
 document.addEventListener('keydown', function (e) {
   if ((e.key === 'Escape' || e.key === 'Esc') && !addrModal.hidden) { e.preventDefault(); closeAddrModal(true); }
+});
+
+/* ---------- 📍 현재 위치 (버튼을 누를 때만 GPS 호출 · 페이지 로드 시 자동 호출 없음) ---------- */
+var btnGeo = $('btn-geo'), geoBusy = false;
+var GEO_TAG_RE = /\s*\[GPS: [-\d., ]+\][\s\S]*$/;
+function formatGpsCoord(v) { return Number(v).toFixed(4); }
+function geoDetailTag(lat, lng) {
+  var a = formatGpsCoord(lat), b = formatGpsCoord(lng);
+  return '[GPS: ' + a + ', ' + b + '] https://map.kakao.com/link/map/제보위치,' + a + ',' + b;
+}
+function upsertGeoDetail(detail, lat, lng) {
+  var tag = geoDetailTag(lat, lng);
+  var base = String(detail || '').replace(GEO_TAG_RE, '').trim();
+  var room = 120 - tag.length - 1;
+  if (room < 0) return tag.slice(0, 120);
+  if (base.length > room) base = base.slice(0, room).trim();
+  return base ? (base + ' ' + tag) : tag;
+}
+function composeNominatimAddress(d) {
+  var a = (d && d.address) || {};
+  var state = a.state || a.province || '';
+  var district = a.county || a.city_district || a.borough || a.district || '';
+  var road = [a.road || a.pedestrian || a.footway || a.path, a.house_number].filter(Boolean).join(' ');
+  var hood = a.suburb || a.village || a.quarter || a.neighbourhood || '';
+  var parts = (road ? [state, district, road] : [state, district, hood]).map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+  var seen = {}, out = [];
+  parts.forEach(function (p) { if (!seen[p]) { seen[p] = 1; out.push(p); } });
+  if (out.length >= 2) return out.join(' ');
+  return String((d && d.display_name) || '').replace(/^대한민국\s*/, '').replace(/\s*대한민국$/, '').trim();
+}
+function reverseGeocode(lat, lng) {
+  var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lng) + '&accept-language=ko';
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, 6000);
+    fetch(url, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (d) { if (!done) { done = true; clearTimeout(timer); resolve(composeNominatimAddress(d)); } })
+      .catch(function (e) { if (!done) { done = true; clearTimeout(timer); reject(e); } });
+  });
+}
+function applyGpsLocation(lat, lng, addr) {
+  var a = formatGpsCoord(lat), b = formatGpsCoord(lng);
+  fLocation.value = (addr && String(addr).trim()) ? String(addr).trim() : ('GPS (' + a + ', ' + b + ')');
+  fDetail.value = upsertGeoDetail(fDetail.value, lat, lng);
+  clearErr(errLocation, fLocation);
+  refresh();
+}
+function restoreGeoBtn() { btnGeo.disabled = false; btnGeo.textContent = '📍 현재 위치'; }
+function handleGeoError() {
+  geoBusy = false; restoreGeoBtn();
+  setAddrHint('위치 권한이 꺼져 있어요. 「주소 검색」으로 직접 찾아 주세요.', true);
+}
+btnGeo.addEventListener('click', function () {
+  if (geoBusy) return;
+  if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
+    setAddrHint('위치 권한이 꺼져 있어요. 「주소 검색」으로 직접 찾아 주세요.', true);
+    return;
+  }
+  geoBusy = true;
+  btnGeo.disabled = true;
+  btnGeo.textContent = '📍 확인 중…';
+  setAddrHint('현재 위치를 확인하는 중…', false);
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var lat = pos.coords.latitude, lng = pos.coords.longitude;
+    reverseGeocode(lat, lng).then(function (addr) {
+      geoBusy = false; restoreGeoBtn();
+      applyGpsLocation(lat, lng, addr);
+      if (addr) setAddrHint('현재 위치 주변 주소를 채웠어요. 상세 위치 메모에 GPS 좌표와 카카오맵 링크가 함께 붙어요.', false);
+      else setAddrHint('주변 주소를 찾지 못해 GPS 좌표로 채웠어요. 「주소 검색」으로 도로명 주소를 보완해 주세요.', true);
+    }, function () {
+      geoBusy = false; restoreGeoBtn();
+      applyGpsLocation(lat, lng, '');
+      setAddrHint('주변 주소를 찾지 못해 GPS 좌표로 채웠어요. 「주소 검색」으로 도로명 주소를 보완해 주세요.', true);
+    });
+  }, handleGeoError, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 });
 
 /* ---------- 시작 ---------- */
