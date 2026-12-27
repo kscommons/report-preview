@@ -1,0 +1,8 @@
+/* Noto Sans KR — self-host (variable 100–900, 한글 전체 + 기호 서브셋 · 외부 요청 0) */
+@font-face {
+  font-family: 'Noto Sans KR';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(NotoSansKR-VF-subset.woff2) format('woff2');
+}
