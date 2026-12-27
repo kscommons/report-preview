@@ -5,11 +5,12 @@
 
 - 주소: https://kscommons.co.kr/report-preview/
 - `index.html` — 제보 접수 폼 (단일 HTML, 스타일·스크립트 포함)
-- `ks-logo.png` · `favicon.png` · `favicon.svg` · `apple-touch-icon.png` — KS커먼즈 확정 태극 리본 로고·파비콘
+- `ks-logo.png` · `favicon.png` · `favicon.svg` · `apple-touch-icon.png` — KS커먼즈 최종 확정 마크(v2 벡터) 로고·파비콘
+- `og-default.png` — 공유 카드 1200×630 (대문과 같은 최신본, `og:image`·`twitter:image` 가 이 주소 `https://kscommons.co.kr/report-preview/og-default.png` 를 가리킴)
 - `fonts.css` · `NotoSansKR-VF-subset.woff2` — Noto Sans KR 자체 호스팅(외부 요청 0)
 - `robots.txt` — `Disallow: /` (검색 엔진 수집 차단)
 - 페이지 안에도 `<meta name="robots" content="noindex, nofollow">`와 상단 비공개 배지(`사전 제작 시안 · 부산시청 정식 등록 전 비공개`)가 들어 있습니다.
-- OG 이미지(`og:image` / `twitter:image`)는 루트 대문 저장소의 `https://kscommons.co.kr/og-default.png`(1200×630)를 함께 씁니다.
+- OG 이미지(`og:image` / `twitter:image`)는 이 저장소의 `og-default.png`(1200×630)를 씁니다(2026-12-27 최종 확정 마크·현행 태그라인 반영).
 
 ## 주의
 
