@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
-<title>시민 제보 접수 — KS커먼즈 (사전 제작 시안)</title>
-<meta name="description" content="《KS커먼즈》 「누구나 신고 기사 접수」 — 사전 제작 시안(비공개). 브라우저 안에서만 초안과 공식 신고처를 정리합니다.">
+<title>시민 제보 접수 (초간단) — KS커먼즈</title>
+<meta name="description" content="《KS커먼즈》 「누구나 신고 기사 접수」 — 초간단 4단계 미리보기 시안(비공개). 제보만 하면 KS커먼즈가 확인 후 기사화와 관계기관 민원 접수를 진행합니다.">
 <meta property="og:site_name" content="KS커먼즈 (Korea Social Commons)">
-<meta property="og:title" content="시민 제보 접수 — KS커먼즈 (사전 제작 시안)">
-<meta property="og:description" content="《KS커먼즈》 「누구나 신고 기사 접수」 — 사전 제작 시안(비공개). 브라우저 안에서만 초안과 공식 신고처를 정리합니다.">
+<meta property="og:title" content="시민 제보 접수 (초간단) — KS커먼즈">
+<meta property="og:description" content="《KS커먼즈》 「누구나 신고 기사 접수」 — 초간단 4단계 미리보기 시안(비공개). 제보만 하면 KS커먼즈가 확인 후 기사화와 관계기관 민원 접수를 진행합니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kscommons.co.kr/report-preview/">
 <meta property="og:image" content="https://kscommons.co.kr/report-preview/og-default.png">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="KS커먼즈 — 사회연대경제와 금융 · 우리동네 생활불편 · 서민생활경제">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="시민 제보 접수 — KS커먼즈 (사전 제작 시안)">
-<meta name="twitter:description" content="《KS커먼즈》 「누구나 신고 기사 접수」 — 사전 제작 시안(비공개). 브라우저 안에서만 초안과 공식 신고처를 정리합니다.">
+<meta name="twitter:title" content="시민 제보 접수 (초간단) — KS커먼즈">
+<meta name="twitter:description" content="《KS커먼즈》 「누구나 신고 기사 접수」 — 초간단 4단계 미리보기 시안(비공개). 제보만 하면 KS커먼즈가 확인 후 기사화와 관계기관 민원 접수를 진행합니다.">
 <meta name="twitter:image" content="https://kscommons.co.kr/report-preview/og-default.png">
 <meta name="twitter:image:alt" content="KS커먼즈 — 사회연대경제와 금융 · 우리동네 생활불편 · 서민생활경제">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
@@ -268,6 +268,29 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
   }
+
+  /* ---------- 초간단(preview-simple) 전용 ---------- */
+  .notice-wrap{max-width:600px;margin:16px auto 0;padding:0 14px}
+  .notice-banner{margin:0;padding:12px 14px;border:1px solid var(--brand);border-left:5px solid var(--brand);border-radius:4px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.58;letter-spacing:-.02em}
+  .notice-banner b{color:var(--brand-ink);font-weight:800}
+  .layout.simple{grid-template-columns:minmax(0,1fr);max-width:600px;padding:14px 14px 30px;gap:0}
+  .layout.simple .card{padding:16px 14px 14px;margin-bottom:12px}
+  .layout.simple .sec-head{margin-bottom:10px}
+  .layout.simple .sec-head p{font-size:12.3px}
+  .layout.simple .card-opt{background:var(--paper-soft)}
+  .layout.simple .card-opt .sec-head h2{font-size:16px}
+  .layout.simple .card-opt .sec-head h2 .opt{vertical-align:2px}
+  .consent-lbl{margin:14px 0 0;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  .layout.simple .chk{margin-top:8px;padding:10px 11px}
+  .layout.simple .btn-submit{min-height:62px;font-size:20px}
+  .simple-more{margin:14px 0 0;border:1px solid var(--line);border-radius:6px;background:var(--paper-soft)}
+  .simple-more summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .simple-more summary::-webkit-details-marker{display:none}
+  .simple-more summary::after{content:"＋";flex:none;color:var(--brand);font-weight:800;font-size:15px;line-height:1}
+  .simple-more[open] summary::after{content:"－"}
+  .simple-more[open] summary{border-bottom:1px solid var(--line)}
+  .simple-more .card{margin:0;border-radius:0;border-left:0;border-right:0;border-bottom:1px solid var(--line)}
+  .simple-more .card:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -284,14 +307,18 @@
       <span class="badge-draft" id="draft-badge">사전 제작 시안 · 정식 등록 후 오픈 예정</span>
     </div>
     <h1>누구나 신고 기사 접수</h1>
-    <p class="lede">생활 속 불편을 사진과 한 줄로 보내 주세요. 국민신문고에 접수할 공식 창구와 기사 초안을 바로 정리해 드려요.</p>
+    <p class="lede">생활 속 불편을 사진과 한 줄로 보내 주세요. 확인 후 기사화와 관계기관 민원 접수는 KS커먼즈가 진행해요.</p>
     <ul class="flow" aria-label="접수 순서">
-      <li>① 문제 유형</li><li>② 위치</li><li>③ 사진</li><li>④ 한 줄 설명</li><li>⑤ 접수번호</li><li>⑥ 연락처(선택)</li>
+      <li>① 문제 유형</li><li>② 위치</li><li>③ 사진</li><li>④ 한 줄 설명</li><li>+ 연락처·동의 (선택)</li>
     </ul>
   </div>
 </header>
 
-<main class="layout" id="top">
+<div class="notice-wrap">
+  <p class="notice-banner" role="note"><b>제보만 해 주세요.</b> KS커먼즈가 확인 후 기사화와 관계기관(국민신문고·안전신문고·관할 구청) 민원 접수를 진행합니다.</p>
+</div>
+
+<main class="layout simple" id="top">
   <!-- ================= 왼쪽: 입력 ================= -->
   <div class="col-form">
     <form id="report-form" novalidate autocomplete="off" onsubmit="return false">
@@ -321,15 +348,14 @@
           <label class="chip"><input type="radio" name="type" value="불법광고물·노점"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="7" rx="1.5"/><path d="M12 10.5V21M8.5 21h7"/><path d="M8 7h8"/></svg><span class="chip-tx"><b>불법광고물·노점</b><small>현수막·전단·노점</small></span></span></label>
           <label class="chip"><input type="radio" name="type" value="소음·환경·행정건의"><span class="chip-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"/></svg><span class="chip-tx"><b>소음·환경·행정건의</b><small>소음·악취·수질·건의</small></span></span></label>
         </div>
-        <div class="type-meta"><span class="season-chip" id="season-chip">❄ 겨울철 집중신고 기간('26.12월~'27.2월)</span></div>
-        <p class="type-note" id="type-note">※ 불법주정차는 안전신문고 앱(현장 직접 촬영 전용)에서만 신고할 수 있어 이 폼에서 제외했습니다. 안전신문고 앱은 <b>안전 · 불법주정차 · 자동차·교통위반 · 생활불편</b> 탭으로 나뉘고, 유형을 고르면 국민신문고(반자동 접수) 또는 안전신문고 앱 → 알맞은 탭을 함께 안내해 드려요. <a href="https://www.safetyreport.go.kr/" target="_blank" rel="noopener noreferrer">안전신문고 앱 안내 →</a></p>
+        <p class="type-note" id="type-note">※ 불법주정차는 안전신문고 앱(현장 직접 촬영 전용)에서만 신고할 수 있어 이 폼에서 제외했습니다. <a href="https://www.safetyreport.go.kr/" target="_blank" rel="noopener noreferrer">안전신문고 앱 안내 →</a></p>
         <p class="field-err" id="err-type" hidden>문제 유형을 골라 주세요.</p>
       </section>
 
       <!-- ② 위치 -->
       <section class="card" id="sec-loc" aria-labelledby="h-loc">
         <div class="sec-head"><span class="num" aria-hidden="true">2</span>
-          <div><h2 id="h-loc">어디인가요?</h2><p>도로명 주소를 찾아 넣고, 현장을 특정할 메모를 더해 주세요.</p></div>
+          <div><h2 id="h-loc">어디인가요?</h2><p>주소를 찾아 넣거나 「📍 현재 위치」를 눌러 주세요.</p></div>
         </div>
         <div class="field">
           <label class="lbl" for="f-location">도로명 주소 <span class="req">필수</span></label>
@@ -340,13 +366,13 @@
             <button type="button" class="btn-addr btn-geo" id="btn-geo" aria-label="현재 위치로 주소 채우기">📍 현재 위치</button>
             <button type="button" class="btn-addr" id="btn-addr-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>주소 검색</button>
           </div>
-          <p class="hint" id="addr-hint" role="status" aria-live="polite">「주소 검색」을 누르면 도로명 주소를 찾아줘요. 「📍 현재 위치」로 지금 있는 곳을 바로 채울 수도 있어요.</p>
+          <p class="hint" id="addr-hint" role="status" aria-live="polite">「주소 검색」으로 도로명 주소를 찾거나 「📍 현재 위치」로 바로 채워요.</p>
           <p class="field-err" id="err-location" hidden>위치(도로명 주소)를 적어 주세요.</p>
         </div>
         <div class="field">
           <label class="lbl" for="f-detail">상세 위치 메모 <span class="opt">선택</span></label>
           <input class="inp" id="f-detail" name="locationDetail" type="text" placeholder="예: 성민태권도 앞 전신주" maxlength="120" autocomplete="off">
-          <p class="hint">가게 이름·전신주 번호처럼 현장을 특정할 말. <b>동·호수, 문패 같은 상세 주민주소는 적지 마세요.</b> 📍 현재 위치를 쓰면 GPS 좌표와 카카오맵 링크가 함께 붙어요.</p>
+          <p class="hint">가게 이름·전신주 번호처럼 현장을 특정할 말. <b>동·호수·문패 같은 상세 주민주소는 적지 마세요.</b></p>
         </div>
       </section>
 
@@ -362,7 +388,7 @@
         </label>
         <p class="field-err" id="err-photos" hidden></p>
         <div class="thumbs" id="thumbs" aria-live="polite"></div>
-        <div class="warn-box" role="note"><b>모자이크 주의</b><em>얼굴·차량 번호판·상가 전화번호·문패·명함</em> 등 개인을 알 수 있는 부분은 모자이크·블러 처리 후 올려 주세요. 가려지지 않은 사진은 편집 과정에서 가리거나 게재하지 않을 수 있어요. 가게 간판처럼 현장을 알아보는 데 필요한 부분은 그대로 둬도 괜찮아요.</div>
+        <div class="warn-box" role="note"><b>모자이크 주의</b><em>얼굴·차량 번호판·상가 전화번호·문패·명함</em> 등 개인을 알 수 있는 부분은 가린 뒤 올려 주세요. 가게 간판처럼 현장을 알아보는 데 필요한 부분은 그대로 둬도 괜찮아요.</div>
       </section>
 
       <!-- ④ 상황 설명 -->
@@ -377,40 +403,44 @@
         <p class="field-err" id="err-desc" hidden>어떤 상황인지 한 줄 설명을 적어 주세요.</p>
       </section>
 
-      <!-- ⑤ 접수번호 -->
-      <section class="card" id="sec-receipt" aria-labelledby="h-receipt">
-        <div class="sec-head"><span class="num" aria-hidden="true">5</span>
-          <div><h2 id="h-receipt">이미 신고했나요?</h2><p>이미 신고했다면 받은 접수번호를 적어 주세요. (선택)</p></div>
+      <!-- 선택: 연락처·동의 -->
+      <section class="card card-opt" id="sec-contact" aria-labelledby="h-contact">
+        <div class="sec-head">
+          <div><h2 id="h-contact">연락처·닉네임 <span class="opt">선택</span></h2><p>처리 결과 회신과 기사 바이라인에만 씁니다. 비워도 제보됩니다.</p></div>
         </div>
-        <label class="lbl" for="f-receipt">접수번호 <span class="opt">선택</span></label>
-        <input class="inp" id="f-receipt" name="receiptNo" type="text" maxlength="60" placeholder="예: 국민신문고 2AA-2026-000000" autocomplete="off">
-        <p class="hint">적어 주시면 민원 추적 타임라인의 ‘신고 접수 → 처리 중’ 단계로 이어져요. 없으면 비워 두세요.</p>
-      </section>
-
-      <!-- ⑥ 연락처 + 동의 -->
-      <section class="card" id="sec-contact" aria-labelledby="h-contact">
-        <div class="sec-head"><span class="num" aria-hidden="true">6</span>
-          <div><h2 id="h-contact">연락처 또는 닉네임</h2><p>처리 결과 회신과 기사 바이라인에만 씁니다. (선택)</p></div>
-        </div>
-        <label class="lbl" for="f-contact">연락처·닉네임 <span class="opt">선택</span></label>
+        <label class="lbl sr-only" for="f-contact">연락처·닉네임 (선택)</label>
         <input class="inp" id="f-contact" name="contact" type="text" maxlength="80" placeholder="예: 010-0000-0000 또는 닉네임 ‘초량주민’" autocomplete="off">
-        <p class="hint">비워도 제보됩니다. 연락처는 회신 목적으로만 쓰고 기사에 공개하지 않아요.</p>
 
         <div class="hp" aria-hidden="true">
           <label for="f-website">웹사이트 (비워 두세요)</label>
           <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <label class="chk" id="chk-agree-wrap"><input type="checkbox" id="c-agree"><span><b>개인정보 최소 수집에 동의합니다 <em>*</em></b><small>수집 항목: 유형·위치(도로명 주소)·상세 위치 메모·상황 설명·사진·접수번호(선택)·연락처/닉네임(선택) / 목적: 제보 검수·기사화·민원 추적 / 보관: 1년 후 파기 / 제3자 제공: 없음.</small></span></label>
+        <p class="consent-lbl">동의 <span class="req">필수</span></p>
+        <label class="chk" id="chk-agree-wrap"><input type="checkbox" id="c-agree"><span><b>개인정보 최소 수집에 동의합니다 <em>*</em></b><small>수집 항목: 유형·위치(도로명 주소)·상세 위치 메모·상황 설명·사진·연락처/닉네임(선택) / 목적: 제보 검수·기사화·관계기관 민원 접수 / 보관: 1년 후 파기 / 제3자 제공: 없음.</small></span></label>
         <label class="chk" id="chk-rights-wrap"><input type="checkbox" id="c-rights"><span><b>사진의 저작권·초상권 책임을 확인합니다 <em>*</em></b><small>첨부 사진은 내가 직접 촬영했거나 사용할 권한이 있는 것이며, 권리 분쟁 책임은 제보자에게 있습니다.</small></span></label>
         <p class="field-err" id="err-agree" hidden>동의 체크 두 가지를 모두 확인해 주세요.</p>
       </section>
+
+    <section class="card submit-card" id="submit-card" aria-labelledby="submit-h">
+      <h2 id="submit-h" class="sr-only">제보하기</h2>
+      <button type="button" class="btn-submit" id="btn-submit">제보하기</button>
+      <p class="submit-note" id="submit-note">사전 시안 모드 — 지금은 외부로 전송·저장되지 않고, 초안과 접수 미리보기만 보여 드려요.</p>
+      <p class="submit-status" id="submit-status" role="status" aria-live="polite"></p>
+      <div class="receipt" id="receipt" hidden>
+        <div class="receipt-head">
+          <span class="r-ok" aria-hidden="true">✓</span>
+          <div><b id="receipt-title"></b><small id="receipt-sub"></small></div>
+        </div>
+        <dl class="receipt-list" id="receipt-list"></dl>
+      </div>
+    </section>
     </form>
   </div>
 
-  <!-- ================= 오른쪽: 실시간 자동 생성 ================= -->
-  <aside class="col-live">
-
+  <!-- 접어 둔 보조 도구: 직접 신고하거나 초안을 보고 싶을 때만 -->
+  <details class="simple-more">
+    <summary>직접 바로 신고하고 싶으신 분만 열어보기</summary>
     <!-- AI 스타일 기사 초안 -->
     <section class="card draft-card" id="draft-card" aria-labelledby="draft-h">
       <div class="live-head">
@@ -451,22 +481,7 @@
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </section>
-
-    <!-- 제출 -->
-    <section class="card submit-card" id="submit-card" aria-labelledby="submit-h">
-      <h2 id="submit-h" class="sr-only">제보하기</h2>
-      <button type="button" class="btn-submit" id="btn-submit">제보하기</button>
-      <p class="submit-note" id="submit-note">사전 시안 모드 — 지금은 외부로 전송·저장되지 않고, 초안과 접수 미리보기만 보여 드려요.</p>
-      <p class="submit-status" id="submit-status" role="status" aria-live="polite"></p>
-      <div class="receipt" id="receipt" hidden>
-        <div class="receipt-head">
-          <span class="r-ok" aria-hidden="true">✓</span>
-          <div><b id="receipt-title"></b><small id="receipt-sub"></small></div>
-        </div>
-        <dl class="receipt-list" id="receipt-list"></dl>
-      </div>
-    </section>
-  </aside>
+  </details>
 </main>
 
 <footer class="foot">
@@ -1051,7 +1066,7 @@ document.querySelectorAll('input[name="type"]').forEach(function (r) {
 fLocation.addEventListener('input', function () { clearErr(errLocation, fLocation); resetAddrHint(); refresh(); });
 fDetail.addEventListener('input', refresh);
 fDesc.addEventListener('input', function () { clearErr(errDesc, fDesc); refresh(); });
-fReceipt.addEventListener('input', refresh);
+if (fReceipt) fReceipt.addEventListener('input', refresh);   /* 초간단판: 접수번호 칸 없음 */
 fContact.addEventListener('input', refresh);
 
 /* ---------- 신고 문구 복사 ---------- */
@@ -1154,7 +1169,6 @@ function baseRows(c) {
     ['유형', c.type],
     ['위치', c.location + (c.detail ? ' · ' + c.detail : '')],
     ['상황 설명', c.desc],
-    ['접수번호', c.receipt || '없음'],
     ['연락처·닉네임', c.contact || '미입력 (비공개 제보)'],
     ['사진', c.photoCount
       ? c.photoCount + '장 — ' + photos.map(function (p) { return p.width + '×' + p.height + ' · ' + fmtBytes(p.bytes); }).join(' / ')
@@ -1257,7 +1271,7 @@ var ADDR_SEARCH_SRCS = [
   'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js',
   'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
 ];
-var ADDR_HINT_DEFAULT = '「주소 검색」을 누르면 도로명 주소를 찾아줘요. 「📍 현재 위치」로 지금 있는 곳을 바로 채울 수도 있어요.';
+var ADDR_HINT_DEFAULT = '「주소 검색」으로 도로명 주소를 찾거나 「📍 현재 위치」로 바로 채워요.';
 var btnAddrSearch = $('btn-addr-search'), addrHint = $('addr-hint'), addrModal = $('addr-modal'),
     addrLayer = $('addr-layer'), addrStatus = $('addr-status'), addrBackdrop = $('addr-backdrop'), addrClose = $('addr-close');
 var addrScriptPromise = null, addrOpening = false;
